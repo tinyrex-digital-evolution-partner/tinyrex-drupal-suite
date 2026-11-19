@@ -1,0 +1,3 @@
+features:
+  front_page_redirect: true
+  untranslated_redirect: true

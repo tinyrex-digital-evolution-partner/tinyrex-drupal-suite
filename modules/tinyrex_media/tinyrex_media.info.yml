@@ -1,0 +1,8 @@
+name: TinyREX Media
+type: module
+description: 'Files and images for public websites: random file names on upload and image field defaults.'
+package: TinyREX
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:file
+  - drupal:image

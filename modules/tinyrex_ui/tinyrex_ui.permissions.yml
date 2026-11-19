@@ -1,0 +1,7 @@
+administer tinyrex menu scope:
+  title: 'Administer menu scope'
+  description: 'Set whether a menu is public or system.'
+  restrict access: true
+
+view tinyrex environment indicator:
+  title: 'View environment indicator'

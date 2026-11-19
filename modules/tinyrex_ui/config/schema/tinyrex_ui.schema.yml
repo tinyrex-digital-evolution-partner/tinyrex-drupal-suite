@@ -1,0 +1,42 @@
+tinyrex_ui.settings:
+  type: config_object
+  label: 'TinyREX UI settings'
+  mapping:
+    features:
+      type: mapping
+      label: 'Features'
+      mapping:
+        menu_scope:
+          type: boolean
+          label: 'Menu scope: public menus only on the public theme'
+        canvas_allowlist:
+          type: boolean
+          label: 'Canvas component allowlist'
+        node_form_cleanup:
+          type: boolean
+          label: 'Remove promote and sticky from node forms'
+        environment_indicator:
+          type: boolean
+          label: 'Environment indicator'
+    canvas:
+      type: mapping
+      label: 'Canvas'
+      mapping:
+        allowed_components:
+          type: sequence
+          label: 'Allowed components, besides the default theme components and the public menus'
+          sequence:
+            type: string
+            label: 'Component ID'
+
+system.menu.*.third_party.tinyrex_ui:
+  type: mapping
+  label: 'TinyREX UI menu settings'
+  mapping:
+    scope:
+      type: string
+      label: 'Scope'
+      constraints:
+        Choice:
+          - public
+          - system

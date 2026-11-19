@@ -1,0 +1,30 @@
+name: 'TinyREX base'
+description: 'Installs the TinyREX suite base modules and Rabbit Hole, and marks the standard public menus.'
+type: 'Site'
+install:
+  - tinyrex_core
+  - tinyrex_media
+  - tinyrex_ui
+  # Pages of bundles without a detail page (taxonomy terms, list-only
+  # content types) are closed with Rabbit Hole, configured per bundle on each
+  # site. See tinyrex_core README.
+  - rabbit_hole
+  - rh_node
+  - rh_taxonomy
+config:
+  actions:
+    rabbit_hole.settings:
+      simpleConfigUpdate:
+        enabled_entity_types:
+          - node
+          - taxonomy_term
+    system.menu.main:
+      setThirdPartySetting:
+        module: tinyrex_ui
+        key: scope
+        value: public
+    system.menu.footer:
+      setThirdPartySetting:
+        module: tinyrex_ui
+        key: scope
+        value: public

@@ -1,0 +1,7 @@
+name: TinyREX Locale
+type: module
+description: 'Multilingual behaviour for public websites: language front page redirect and untranslated page redirect.'
+package: TinyREX
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:language

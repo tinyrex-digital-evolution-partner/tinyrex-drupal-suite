@@ -1,0 +1,4 @@
+environment_indicator:
+  css:
+    theme:
+      css/environment-indicator.css: {}

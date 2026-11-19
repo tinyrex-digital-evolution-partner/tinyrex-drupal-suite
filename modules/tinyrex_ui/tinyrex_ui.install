@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for TinyREX UI.
+ */
+
+declare(strict_types=1);
+
+use Drupal\system\Entity\Menu;
+use Drupal\tinyrex_ui\CanvasComponentStatus;
+use Drupal\tinyrex_ui\MenuScope;
+
+/**
+ * Implements hook_install().
+ *
+ * Marks the standard public menus of core ("main" and "footer") as public,
+ * so that they stay visible, then aligns the Canvas components.
+ */
+function tinyrex_ui_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  foreach (['main', 'footer'] as $menu_id) {
+    $menu = Menu::load($menu_id);
+    if ($menu && $menu->getThirdPartySetting('tinyrex_ui', 'scope') === NULL) {
+      $menu->setThirdPartySetting('tinyrex_ui', 'scope', MenuScope::PUBLIC)->save();
+    }
+  }
+  \Drupal::service(CanvasComponentStatus::class)->sync();
+}

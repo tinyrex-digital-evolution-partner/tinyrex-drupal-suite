@@ -1,0 +1,12 @@
+features:
+  menu_scope: true
+  canvas_allowlist: true
+  node_form_cleanup: true
+  environment_indicator: true
+canvas:
+  allowed_components:
+    - marker.page_content
+    - block.language_block.language_interface
+    - block.system_branding_block
+    - block.system_breadcrumb_block
+    - block.webform_block

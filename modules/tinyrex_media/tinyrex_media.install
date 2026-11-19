@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for TinyREX Media.
+ */
+
+declare(strict_types=1);
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\tinyrex_media\ImageFieldDefaults;
+
+/**
+ * Implements hook_install().
+ *
+ * Aligns the existing image fields with the module defaults. The new maximum
+ * resolution only affects later uploads.
+ */
+function tinyrex_media_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  $defaults = \Drupal::service(ImageFieldDefaults::class);
+  foreach (FieldConfig::loadMultiple() as $field) {
+    if ($defaults->apply($field)) {
+      $field->save();
+    }
+  }
+}

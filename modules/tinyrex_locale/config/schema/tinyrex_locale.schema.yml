@@ -1,0 +1,14 @@
+tinyrex_locale.settings:
+  type: config_object
+  label: 'TinyREX Locale settings'
+  mapping:
+    features:
+      type: mapping
+      label: 'Features'
+      mapping:
+        front_page_redirect:
+          type: boolean
+          label: 'Redirect "/" to the front page of the default language'
+        untranslated_redirect:
+          type: boolean
+          label: 'Redirect untranslated pages to the front page of the current language'

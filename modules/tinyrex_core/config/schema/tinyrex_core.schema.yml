@@ -1,0 +1,14 @@
+tinyrex_core.settings:
+  type: config_object
+  label: 'TinyREX Core settings'
+  mapping:
+    features:
+      type: mapping
+      label: 'Features'
+      mapping:
+        taxonomy_term_feed_404:
+          type: boolean
+          label: 'Return 404 on the RSS feed of taxonomy terms'
+        filter_tips_404:
+          type: boolean
+          label: 'Return 404 on the text format tips pages'

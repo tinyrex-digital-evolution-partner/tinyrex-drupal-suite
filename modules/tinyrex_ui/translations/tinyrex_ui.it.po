@@ -1,0 +1,53 @@
+# Italian translation of TinyREX UI.
+msgid ""
+msgstr ""
+"Project-Id-Version: tinyrex_ui\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Scope"
+msgstr "Ambito"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Public"
+msgstr "Pubblico"
+
+msgid "Public menus can be displayed on the public site. System menus are never displayed by the public theme."
+msgstr "I menu pubblici possono essere mostrati sul sito pubblico. I menu di sistema non vengono mai mostrati dal tema pubblico."
+
+msgid "Public menus"
+msgstr "Menu pubblici"
+
+msgid "System menus"
+msgstr "Menu di sistema"
+
+msgid "There are no public menus yet."
+msgstr "Non ci sono ancora menu pubblici."
+
+msgid "There are no system menus."
+msgstr "Non ci sono menu di sistema."
+
+msgid "Administer menu scope"
+msgstr "Amministrare l'ambito dei menu"
+
+msgid "Set whether a menu is public or system."
+msgstr "Impostare se un menu è pubblico o di sistema."
+
+msgid "View environment indicator"
+msgstr "Vedere l'indicatore di ambiente"
+
+msgid "Local"
+msgstr "Locale"
+
+msgid "Development"
+msgstr "Sviluppo"
+
+msgid "Staging"
+msgstr "Staging"
+
+msgid "Production"
+msgstr "Produzione"

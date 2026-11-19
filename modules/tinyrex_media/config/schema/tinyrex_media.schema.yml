@@ -1,0 +1,23 @@
+tinyrex_media.settings:
+  type: config_object
+  label: 'TinyREX Media settings'
+  mapping:
+    features:
+      type: mapping
+      label: 'Features'
+      mapping:
+        random_filenames:
+          type: boolean
+          label: 'Store uploaded files with a random name'
+        image_field_defaults:
+          type: boolean
+          label: 'Apply default settings to new image fields'
+    max_resolution:
+      type: string
+      label: 'Maximum image resolution (WIDTHxHEIGHT)'
+      constraints:
+        Regex:
+          pattern: '/^\d+x\d+$/'
+    alt_required:
+      type: boolean
+      label: 'Require alternative text where the alt field is enabled'

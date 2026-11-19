@@ -1,0 +1,10 @@
+name: TinyREX UI
+type: module
+description: 'Administration interface for public websites: menu scope, Canvas component allowlist, node form clean-up, environment indicator.'
+package: TinyREX
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:menu_ui
+  - drupal:system
+'interface translation project': tinyrex_ui
+'interface translation server pattern': modules/custom/tinyrex/modules/tinyrex_ui/translations/%project.%language.po

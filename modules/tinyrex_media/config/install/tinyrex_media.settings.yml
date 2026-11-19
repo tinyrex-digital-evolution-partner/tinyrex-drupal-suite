@@ -1,0 +1,5 @@
+features:
+  random_filenames: true
+  image_field_defaults: true
+max_resolution: '2400x2400'
+alt_required: true

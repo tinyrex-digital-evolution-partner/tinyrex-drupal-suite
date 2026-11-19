@@ -1,0 +1,11 @@
+{
+    "name": "tinyrex/tinyrex",
+    "description": "TinyREX suite: reusable Drupal modules and recipes for public websites.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/tinyrex-digital-evolution-partner",
+    "require": {
+        "drupal/core": "^11.3",
+        "drupal/rabbit_hole": "^2.0"
+    }
+}
