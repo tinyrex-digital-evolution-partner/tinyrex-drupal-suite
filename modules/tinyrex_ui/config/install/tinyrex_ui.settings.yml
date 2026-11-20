@@ -3,6 +3,7 @@ features:
   canvas_allowlist: true
   node_form_cleanup: true
   environment_indicator: true
+  login_style: true
 canvas:
   allowed_components:
     - marker.page_content

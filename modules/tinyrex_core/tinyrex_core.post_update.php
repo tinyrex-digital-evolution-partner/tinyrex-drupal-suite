@@ -33,3 +33,12 @@ function tinyrex_core_post_update_term_feed_404(): string {
   }
   return (string) t('Term page 404 replaced by term feed 404. Vocabularies cleaned: @count.', ['@count' => $cleaned]);
 }
+
+/**
+ * Adds the "login_redirect" switch (enabled).
+ */
+function tinyrex_core_post_update_login_redirect(): void {
+  \Drupal::configFactory()->getEditable('tinyrex_core.settings')
+    ->set('features.login_redirect', TRUE)
+    ->save();
+}

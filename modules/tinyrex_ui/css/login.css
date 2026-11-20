@@ -1,0 +1,310 @@
+/**
+ * @file
+ * TinyREX UI: look of the Gin Login pages (log in, password reset, register).
+ *
+ * The form sits in a frosted glass panel, centred, with a margin all around,
+ * over a white background with large soft colour spots (moving on desktop).
+ * Fixed look, independent of the site theme: these pages belong to the
+ * administration. Light version only for now; a dark version can hook on
+ * html.gin--dark-mode (Gin's dark appearance).
+ */
+
+body.gin-login {
+  --tinyrex-login-bg: #ffffff;
+  --tinyrex-login-bg-glow: rgb(110 140 190 / 0.45);
+  --tinyrex-login-bg-glow-2: rgb(165 135 200 / 0.38);
+  --tinyrex-login-motion-duration: 24s;
+  --tinyrex-login-panel-bg: rgb(255 255 255 / 0.55);
+  --tinyrex-login-panel-border: rgb(20 30 45 / 0.08);
+  --tinyrex-login-panel-shadow: 0 24px 60px rgb(20 30 45 / 0.12);
+  --tinyrex-login-panel-opaque-bg: #ffffff;
+  --tinyrex-login-panel-blur: 22px;
+  --tinyrex-login-panel-radius: 24px;
+  --tinyrex-login-panel-width: 440px;
+  --tinyrex-login-panel-padding: 40px;
+  --tinyrex-login-control-height: 58px;
+  --tinyrex-login-form-gap: 1.25rem;
+  --tinyrex-login-gap: clamp(16px, 6vh, 72px);
+  --tinyrex-login-text: #1f2326;
+  --tinyrex-login-text-muted: rgb(31 35 38 / 0.7);
+  --tinyrex-login-input-bg: #ffffff;
+  --tinyrex-login-input-text: #1f2326;
+
+  background: var(--tinyrex-login-bg);
+}
+
+/* Full-page background; the panel is centred with a margin all
+ * around. Soft light spots give the glass something to blur. */
+body.gin-login .user-form-page {
+  align-items: center;
+  justify-content: center;
+  padding: var(--tinyrex-login-gap) clamp(16px, 5vw, 72px);
+  background:
+    radial-gradient(110vmax 110vmax at 10% 5%, var(--tinyrex-login-bg-glow), transparent 62%),
+    radial-gradient(100vmax 100vmax at 95% 100%, var(--tinyrex-login-bg-glow-2), transparent 62%),
+    var(--tinyrex-login-bg);
+}
+
+/* Moving background (desktop only, motion allowed): two soft colour spots,
+ * one per corner, wander a little and change size slowly. Only transform is animated. On mobile and
+ * with reduced motion the static spots above stay. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  body.gin-login .user-form-page {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--tinyrex-login-bg);
+  }
+
+  body.gin-login .user-form-page::before,
+  body.gin-login .user-form-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 130vmax;
+    height: 130vmax;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  body.gin-login .user-form-page::before {
+    top: -65vmax;
+    left: -55vmax;
+    background: radial-gradient(closest-side, var(--tinyrex-login-bg-glow), transparent);
+    animation: tinyrex-login-drift-a var(--tinyrex-login-motion-duration) ease-in-out infinite alternate;
+  }
+
+  body.gin-login .user-form-page::after {
+    right: -60vmax;
+    bottom: -70vmax;
+    background: radial-gradient(closest-side, var(--tinyrex-login-bg-glow-2), transparent);
+    animation: tinyrex-login-drift-b calc(var(--tinyrex-login-motion-duration) * 1.3) ease-in-out infinite alternate;
+  }
+}
+
+/* Each spot stays in its corner: a small wander around its centre while it
+ * grows and shrinks. The two never cross. */
+@keyframes tinyrex-login-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4vw, 2vh, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(1vw, 5vh, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(3vw, -2vh, 0) scale(1.08);
+  }
+}
+
+@keyframes tinyrex-login-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  33% {
+    transform: translate3d(-3vw, -4vh, 0) scale(0.9);
+  }
+  66% {
+    transform: translate3d(-5vw, 1vh, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-1vw, -3vh, 0) scale(0.96);
+  }
+}
+
+body.gin-login .user-form-page__wallpaper {
+  display: none !important;
+}
+
+/* The glass panel. */
+body.gin-login .user-form-page__user-form {
+  flex: 0 1 var(--tinyrex-login-panel-width);
+  max-width: var(--tinyrex-login-panel-width);
+  padding-bottom: var(--tinyrex-login-panel-padding);
+  color: var(--tinyrex-login-text);
+  background: var(--tinyrex-login-panel-bg);
+  border: 1px solid var(--tinyrex-login-panel-border);
+  border-radius: var(--tinyrex-login-panel-radius);
+  box-shadow: var(--tinyrex-login-panel-shadow);
+  -webkit-backdrop-filter: blur(var(--tinyrex-login-panel-blur)) saturate(140%);
+  backdrop-filter: blur(var(--tinyrex-login-panel-blur)) saturate(140%);
+
+  /* Gin colours inside the panel follow the login palette. */
+  --gin-color-text: var(--tinyrex-login-text);
+  --gin-color-title: var(--tinyrex-login-text);
+  --gin-color-text-light: var(--tinyrex-login-text-muted);
+  --gin-bg-layer: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout of the form: one rhythm for every page (log in, password reset,
+ * register, one-time login). Gin colours are untouched.
+ * ------------------------------------------------------------------------ */
+
+body.gin-login .user-form-page .layout-container {
+  width: 100%;
+  padding-inline: var(--tinyrex-login-panel-padding);
+}
+
+body.gin-login .user-form-page .content-header {
+  padding-top: var(--tinyrex-login-panel-padding);
+  margin-bottom: 0;
+}
+
+body.gin-login .user-form-page .content-header img,
+body.gin-login .user-form-page .toolbar-icon-default::before {
+  max-height: 32px;
+}
+
+body.gin-login .user-form-page .page-content {
+  padding: 0;
+  margin: 0;
+}
+
+/* Regions under the title (messages, content): no extra top margin, the
+ * title sets the distance. */
+body.gin-login .user-form-page .page-content > .region {
+  margin-top: 0;
+}
+
+body.gin-login .user-form-page .region-highlighted .messages {
+  margin-bottom: 1.25rem;
+}
+
+/* Title: one size, no huge wrapping headline. */
+body.gin-login .user-form-page__page-title {
+  margin: 1.5rem 0 1.5rem;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--tinyrex-login-text);
+}
+
+/* Form: same vertical rhythm between fields, text and actions. */
+body.gin-login .user-form-page .block-system > form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tinyrex-login-form-gap);
+  margin: 0;
+}
+
+body.gin-login .user-form-page form > :is(.form-item, .form-wrapper, p, .description),
+body.gin-login .user-form-page form .form-item {
+  margin: 0;
+}
+
+body.gin-login .user-form-page :is(form, main) :is(p, .description, .form-item__description) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+  hyphens: manual;
+}
+
+body.gin-login .user-form-page .form-item__label {
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+body.gin-login .user-form-page .form-item__description {
+  margin-top: 0.375rem;
+}
+
+body.gin-login .user-form-page form :is(input.form-text, input.form-email, input.form-password, .form-element) {
+  width: 100%;
+  max-width: none;
+  min-height: var(--tinyrex-login-control-height);
+}
+
+/* Every main action: full width, same height and type size. */
+body.gin-login .user-form-page .form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tinyrex-login-form-gap);
+  margin: 0;
+}
+
+body.gin-login .user-form-page .form-actions :is(.button, .form-submit) {
+  /* Same box as the fields: height, width, radius. */
+  width: 100%;
+  min-height: var(--tinyrex-login-control-height);
+  margin: 0;
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Secondary links ("Forgot password?", "Log in"): centred, small. */
+body.gin-login .user-form-page .more-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+body.gin-login .user-form-page .more-links :is(.link--more, a) {
+  margin: 0;
+  font-size: inherit;
+}
+
+body.gin-login .user-form-page :is(.form-item__label, .form-item__description, .description, p, .more-links) {
+  color: var(--tinyrex-login-text-muted);
+}
+
+body.gin-login .user-form-page .form-item__label {
+  color: var(--tinyrex-login-text);
+}
+
+body.gin-login .user-form-page a:not(.button) {
+  color: var(--tinyrex-login-text);
+  text-decoration-color: var(--tinyrex-login-text-muted);
+}
+
+/* Inputs: own colours, for contrast and autofill on any background. */
+body.gin-login .user-form-page :is(.form-type--text, .form-type--password, .form-type--email) input {
+  color: var(--tinyrex-login-input-text);
+  background-color: var(--tinyrex-login-input-bg);
+}
+
+/* Desktop: a wider panel. */
+@media (min-width: 801px) {
+  body.gin-login {
+    --tinyrex-login-panel-width: 540px;
+  }
+}
+
+/* The panel has its own margins on small screens. */
+@media (max-width: 800px) {
+  body.gin-login {
+    --tinyrex-login-panel-padding: 24px;
+  }
+
+  body.gin-login .user-form-page__user-form {
+    flex-basis: 100%;
+  }
+}
+
+/* Without blur support, or when the user asks for less transparency: an
+ * opaque panel keeps the text readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.gin-login .user-form-page__user-form {
+    background: var(--tinyrex-login-panel-opaque-bg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.gin-login .user-form-page__user-form {
+    background: var(--tinyrex-login-panel-opaque-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

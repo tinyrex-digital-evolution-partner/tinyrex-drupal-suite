@@ -12,3 +12,6 @@ tinyrex_core.settings:
         filter_tips_404:
           type: boolean
           label: 'Return 404 on the text format tips pages'
+        login_redirect:
+          type: boolean
+          label: 'Redirect /login to the user login form'

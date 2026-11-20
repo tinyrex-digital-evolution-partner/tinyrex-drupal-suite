@@ -11,7 +11,17 @@ Administration interface for public websites. Requires `menu_ui`. Works with Can
 | `node_form_cleanup` | "Promoted to front page" and "Sticky at top of lists" are removed from node forms (they only serve the `/node` listing). |
 | `environment_indicator` | A small badge with the environment name for users with the permission `view tinyrex environment indicator`. The environment comes from `$settings['tinyrex_environment']` in `settings.php` (`local`, `development`, `staging`, `production` or any name), or is `local` on DDEV. Nothing is shown when no environment is known. |
 
+| `login_style` | With Gin Login: the log in, password reset, register and one-time login pages get a full-page background and the form sits in a frosted glass panel (rounded corners, margin all around); Gin Login's wallpaper is hidden. Same layout on every page: compact panel, one title size, same spacing between fields, full-width main buttons of equal height, centred secondary links; Gin colours (accent, focus) are unchanged. Fixed look (see below). CSS: `css/login.css`, library `tinyrex_ui/login`. |
+
 The scope is stored on each menu as `third_party_settings.tinyrex_ui.scope`. A menu without it is a system menu.
+
+### Login pages
+
+Fixed look, independent of the site theme: these pages belong to the administration. White background with two large soft colour spots, one per corner, that wander a little around their corner and grow and shrink slowly on desktop (CSS animation on `transform` only; still on screens up to 800px and with `prefers-reduced-motion`); the form sits in a frosted glass panel. Without `backdrop-filter` support, or with `prefers-reduced-transparency`, the panel becomes opaque.
+
+Gin colours (accent, focus) are not changed. All values are CSS custom properties on `body.gin-login` at the top of `css/login.css`.
+
+Only the light version exists. Gin also has a dark appearance (*Appearance → Gin*: Light, Dark or Auto, which follows the operating system), applied with the class `gin--dark-mode` on `<html>`, also on the Gin Login pages. A dark version will override the same custom properties under `html.gin--dark-mode body.gin-login`.
 
 ### Canvas components
 

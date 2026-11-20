@@ -1,3 +1,4 @@
 features:
   taxonomy_term_feed_404: true
   filter_tips_404: true
+  login_redirect: true

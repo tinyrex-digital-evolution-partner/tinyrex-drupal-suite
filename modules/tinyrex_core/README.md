@@ -1,6 +1,6 @@
 # TinyREX Core
 
-Base module of the TinyREX suite. It removes default Drupal pages that a public website does not need.
+Base module of the TinyREX suite. It removes default Drupal pages that a public website does not need, and adds the `/login` short-cut.
 
 ## Features
 
@@ -8,6 +8,9 @@ Base module of the TinyREX suite. It removes default Drupal pages that a public 
 |---|---|
 | `taxonomy_term_feed_404` | The RSS feed of taxonomy terms (`/taxonomy/term/N/feed`, core view `taxonomy_term`, display `feed_1`) returns 404. |
 | `filter_tips_404` | `/filter/tips` and `/filter/tips/{format}` return 404. These routes are deprecated in Drupal 11.4 and removed in Drupal 12; this feature can be dropped then. |
+| `login_redirect` | `/login` (route `tinyrex_core.login_redirect`) redirects with a 302 to the login form in the current language (`/it/login` → `/it/user/login`). The query string is kept; `destination` is handed to the login form instead of being followed. Off: `/login` returns 404. |
+
+A URL alias `/login` (for example a node titled "Login" with a generic Pathauto pattern) wins over the route, because aliases are resolved before routing. Do not give content that alias.
 
 Taxonomy term pages (`/taxonomy/term/N`) are **not** handled here: use Rabbit Hole (`rh_taxonomy`), configured
 per vocabulary. The `tinyrex_base` recipe installs it. Every new vocabulary must be configured in Rabbit Hole,

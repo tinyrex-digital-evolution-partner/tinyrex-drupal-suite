@@ -1,5 +1,5 @@
 name: TinyREX Core
 type: module
-description: 'Base of the TinyREX suite: removes default Drupal pages that a public website does not need (taxonomy term feeds, text format tips).'
+description: 'Base of the TinyREX suite: removes default Drupal pages that a public website does not need (taxonomy term feeds, text format tips) and adds the /login short-cut.'
 package: TinyREX
 core_version_requirement: ^11.3

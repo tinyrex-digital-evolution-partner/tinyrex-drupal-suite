@@ -2,3 +2,10 @@ environment_indicator:
   css:
     theme:
       css/environment-indicator.css: {}
+
+login:
+  css:
+    theme:
+      css/login.css: { weight: 100 }
+  dependencies:
+    - gin_login/login

@@ -1,0 +1,9 @@
+tinyrex_core.login_redirect:
+  path: '/login'
+  defaults:
+    _controller: '\Drupal\tinyrex_core\Controller\LoginRedirectController::redirect'
+  requirements:
+    # Public: it only redirects to the login form, which has its own access.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
