@@ -13,8 +13,8 @@ use Drupal\tinyrex_media\ImageFieldDefaults;
 /**
  * Implements hook_install().
  *
- * Aligns the existing image fields with the module defaults. The new maximum
- * resolution only affects later uploads.
+ * Aligns the existing image fields with the module defaults. Images already
+ * stored are not scaled or converted.
  */
 function tinyrex_media_install(bool $is_syncing): void {
   if ($is_syncing) {

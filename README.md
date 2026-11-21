@@ -12,7 +12,7 @@ is installed with Composer as `tinyrex/tinyrex` and never edited in place.
 |---|---|
 | `tinyrex_core` | Base of the suite. Public site clean-up: 404 on taxonomy term feeds and `/filter/tips`; `/login` short-cut to the login form. Term pages are left to Rabbit Hole. |
 | `tinyrex_locale` | Multilingual: front page redirect to the default language, untranslated pages redirect to the language front page. |
-| `tinyrex_media` | Files and images: random file names on upload, image field defaults (max resolution, required alt). |
+| `tinyrex_media` | Files and images: random file names, scaling and WebP conversion of originals (uploads and files created by code), image field defaults (max resolution, required alt). |
 | `tinyrex_ui` | Administration interface: menu scope (public/system), Canvas component allowlist, node form clean-up, environment indicator, look of the login pages. |
 
 Each module documents its features, configuration and uninstall behaviour in its own README.

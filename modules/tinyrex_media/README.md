@@ -6,14 +6,16 @@ Files and images for public websites. Requires `file` and `image`.
 
 | Switch (`tinyrex_media.settings:features`) | Effect |
 |---|---|
-| `random_filenames` | Every file uploaded through the core upload handler (forms, media library, Canvas, REST, JSON:API) is stored with a random name: `Foto Città 2026.JPG` → `a3f9c2e17b0d4e58.jpg`. Only the final extension is kept, lowercased. The original name (as cleaned by core) stays as the file label, so media names remain readable. Files created by code (migrations, `file_save_data`) are not renamed. |
-| `image_field_defaults` | New image fields are created with `max_resolution` and, where the alt field is enabled, `alt_field_required` from this module's settings. Only on creation: a value changed by hand later is kept. |
+| `random_filenames` | Every stored file gets a random name: `Foto Città 2026.JPG` → `a3f9c2e17b0d4e58.jpg`, in the same directory. Only the final extension is kept, lowercased. Images take the random name as file label too: the readable name is the media name. A new image media item whose name was not written by the editor is named after its **alternative text**, or after the original file name when there is no alt text. The media library proposes the original file name in the form. The original name is kept for 6 hours in the `tinyrex_media.upload_names` key/value collection, keyed by file UUID (the media library moves the file from `temporary://` on save). Other files (PDF…) keep the original name as label, because core uses it as the link text of downloads. Uploads (forms, media library, CKEditor, Canvas, REST, JSON:API) are renamed on upload; files created by code (scripts, migrations, `writeData`) when a file or image field references them (see below). |
+| `webp_originals` | JPEG and PNG images are converted to WebP with `webp_quality`, the original is not kept; images larger than `max_resolution` are scaled down. Same moments as `random_filenames`. GIF (may be animated), SVG, AVIF and WebP are not converted (WebP is still scaled down). Transparency is kept. The EXIF orientation of JPEG photos is applied before re-encoding (GD ignores it and the new file has no EXIF). A file referenced by a field that does not accept `webp` is renamed and scaled, not converted. |
+| `image_field_defaults` | New image fields are created without a field maximum resolution (the module scales images itself, see `max_resolution`), with `webp` among the allowed extensions when they accept JPEG or PNG (and `webp_originals` is on), and, where the alt field is enabled, `alt_field_required` from this module's settings. Only on creation: a value changed by hand later is kept. |
 
 Settings:
 
 | Key | Default | Meaning |
 |---|---|---|
-| `max_resolution` | `2400x2400` | Uploaded images larger than this are scaled down on upload. **The larger original is not kept.** |
+| `max_resolution` | `2400x2400` | Images larger than this are scaled down by the module, uploaded or created by code, in the same write as the WebP conversion (one compression). **The larger original is not kept.** The image fields have no maximum resolution of their own: with one, core would scale first and save the JPEG at `system.image.gd:jpeg_quality` (75). A different value set on purpose on a field is kept, and core applies it. |
+| `webp_quality` | `85` | WebP quality (1–100) of converted originals. Written with `imagewebp()` directly: the core GD toolkit passes its quality (`system.image.gd:jpeg_quality`) to JPEG only. |
 | `alt_required` | `true` | Required alternative text, applied only to image fields that have the alt field enabled. |
 
 Change a value or turn a feature off without uninstalling:
@@ -21,7 +23,28 @@ Change a value or turn a feature off without uninstalling:
 ```sh
 drush config:set tinyrex_media.settings max_resolution 3840x3840
 drush config:set tinyrex_media.settings features.random_filenames false
+drush config:set tinyrex_media.settings webp_quality 80
 ```
+
+### Files created by code
+
+The module acts when a content entity is saved and one of its file or image fields references a file that does not have a random name yet, or is still JPEG/PNG. The field stores the file ID, so changing the URI is safe. The file is moved, `hook_file_move` is invoked (image style derivatives are flushed), crops (focal point) are moved to the new URI and the image dimensions of every field that references the file are updated.
+
+Left alone, because core or other code finds them by path:
+
+- managed files that no field references (a login background, a logo set in a theme setting, module files);
+- files referenced only by the media `thumbnail` field (oEmbed thumbnails). For an image media item the thumbnail is the source file, normalized through the source field;
+- files in the media type icons directory (`media.settings:icon_base_uri`), shared by every document, video and audio item.
+
+Code that keeps its own copy of the path after saving the referencing entity must read it again from the file (`$file->getFileUri()`).
+
+### Known limits
+
+- Files are changed on disk during the entity save: if the save is rolled back (exception in a transaction), the database points to the old file while the disk has the new one.
+- Image dimensions are updated in the entity being saved. Other entities or old revisions that reference the same file keep the old width and height if the image was scaled down.
+- GD drops colour profiles (for example Display P3 from phones): colours may shift slightly. Image style derivatives already had the same behaviour.
+- The upload widget no longer shows "images larger than … will be resized", because the fields have no maximum resolution.
+- Scaling an animated GIF or WebP keeps only the first frame (as core did with the field maximum resolution).
 
 ### Notes
 
@@ -29,11 +52,27 @@ drush config:set tinyrex_media.settings features.random_filenames false
 - Downloads: public files are served by the web server, so visitors download them with the random name (for example a PDF).
 - SVG fields: the toolkit does not resize SVG files, so `max_resolution` has no effect on them.
 
+## By media type
+
+| Media type | Random name | Scaled / WebP | File label | Media name (new item, no name written) |
+|---|---|---|---|---|
+| Image (JPEG, PNG, GIF, WebP) | yes | yes (GIF and WebP scaled, not converted) | random name | alt text, else original file name |
+| SVG | yes | no | random name | alt text, else original file name |
+| Document, video file, audio | yes | no | original name (link text of downloads) | original file name |
+| Remote video (oEmbed) | no file of its own; thumbnail not touched | no | — | core (video title) |
+
+## Updates
+
+- `tinyrex_media_post_update_webp_originals`: adds `features.webp_originals` and `webp_quality`.
+- `tinyrex_media_post_update_image_labels`: sets the label of stored images with a random name to that name.
+- `tinyrex_media_post_update_image_fields_webp`: adds `webp` to the allowed extensions of existing image fields that accept JPEG or PNG.
+- `tinyrex_media_post_update_scale_in_module`: removes the field maximum resolution this module had set (`2400x2400`).
+
 ## Install
 
-`hook_install` aligns the existing image fields: `max_resolution` on all of them, `alt_field_required` where the alt field is enabled. Images already uploaded are not resized.
+`hook_install` aligns the existing image fields: no module maximum resolution, `webp` where JPEG or PNG are accepted, `alt_field_required` where the alt field is enabled. Images already uploaded are not scaled or converted.
 
 ## Uninstall
 
-- New uploads keep their original name again.
-- **Stays**: files already uploaded keep their random names (URLs keep working); images already scaled down stay scaled down; `max_resolution` and `alt_field_required` written on image fields stay, because they are core field settings. Remove them by hand in each field's settings if needed.
+- New files keep their original name and format again.
+- **Stays**: files already uploaded keep their random names (URLs keep working); images already scaled down or converted to WebP stay so; `webp` and `alt_field_required` written on image fields stay, because they are core field settings. Remove them by hand in each field's settings if needed.

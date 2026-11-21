@@ -1,6 +1,6 @@
 name: TinyREX Media
 type: module
-description: 'Files and images for public websites: random file names on upload and image field defaults.'
+description: 'Files and images for public websites: random file names, scaling and WebP conversion of original images, image field defaults.'
 package: TinyREX
 core_version_requirement: ^11.3
 dependencies:

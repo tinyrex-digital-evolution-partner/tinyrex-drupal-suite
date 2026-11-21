@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- `tinyrex_media`: the shared media type icon (`media-icons/generic/generic.png`) was converted when a document was saved, through the media `thumbnail` field: core finds it by path, so new documents would get a missing thumbnail. The `thumbnail` field no longer starts the normalization (also protects oEmbed thumbnails) and files in `media.settings:icon_base_uri` are never touched.
+- `tinyrex_media`: large JPEG uploads were compressed twice (core scaled them for the field maximum resolution and saved them at JPEG quality 75, then the module converted them). The module now scales images itself in the WebP write; the field maximum resolution it had set is removed (post update `tinyrex_media_post_update_scale_in_module`). GIF images are scaled by the module too.
+- `tinyrex_media`: EXIF orientation applied before converting JPEG photos (portrait photos from phones were rotated). Files created by code are also normalized in every translation of the entity; only file and image fields are read. A file referenced by a field that does not accept WebP is not converted. A partial file is removed when writing fails.
+- `tinyrex_media`: image fields that accept JPEG or PNG get `webp` among the allowed extensions (new fields, and existing ones with post update `tinyrex_media_post_update_image_fields_webp`), otherwise converted files would fail the entity validation.
+
+### Added
+- `tinyrex_media`: switch `webp_originals` and setting `webp_quality` (85): JPEG and PNG originals converted to WebP, images above `max_resolution` scaled down (post update `tinyrex_media_post_update_webp_originals`).
+
+### Changed
+- `tinyrex_media`: random names, scaling and WebP conversion also apply to files created by code, when a file or image field references them (`FileNormalizer`, `hook_entity_presave`). Unreferenced files are not touched.
+- `tinyrex_media`: images take the random name as file label; a new image media item without a name written by the editor is named after its alt text, or the original file name (`media_create`/`media_presave`; original name kept by file UUID, because the media library moves files from `temporary://`). Other files keep a readable label (download link text). Post update `tinyrex_media_post_update_image_labels` aligns stored images.
+
 ### Added
 - `tinyrex_ui`: switch `login_style`, full-page background and frosted glass panel on the Gin Login pages (post update `tinyrex_ui_post_update_login_style`). Fixed light look (white background, large soft colour spots), independent of the site theme; a dark version for Gin's dark appearance is planned. Uniform form layout on every page: compact panel (440px, 540px on desktop), one title size, same spacing between fields, full-width main buttons of equal height, centred secondary links. Slowly moving background spots on desktop (off on mobile and with reduced motion). Gin colours unchanged.
 

@@ -5,4 +5,5 @@ services:
 
   Drupal\tinyrex_media\UploadedFilenameRegistry: ~
   Drupal\tinyrex_media\ImageFieldDefaults: ~
+  Drupal\tinyrex_media\FileNormalizer: ~
   Drupal\tinyrex_media\EventSubscriber\RandomFilenameSubscriber: ~
