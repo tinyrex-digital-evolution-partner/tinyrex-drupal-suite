@@ -1,0 +1,22 @@
+/**
+ * @file
+ * Media field previews in entity forms, at the image proportions.
+ *
+ * Gin makes the preview a square (padding 100%) with the image covering it,
+ * and Claro adds a 180px minimum height to the same box: together they
+ * stretch a 220px square thumbnail to about 220×400 (portrait, blurry).
+ * Here the box follows the image, which comes uncropped from the
+ * "tinyrex_media_preview" style. The media library dialog grid is untouched.
+ */
+.js-media-library-selection .media-library-item .media-library-item__preview {
+  min-height: 0;
+  padding-block-end: 0;
+}
+
+.js-media-library-selection .media-library-item .media-library-item__preview .field img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}

@@ -18,9 +18,15 @@ tinyrex_ui.settings:
         environment_indicator:
           type: boolean
           label: 'Environment indicator'
+        tools_admin_only:
+          type: boolean
+          label: 'Environment indicator and ECA inspector on administration pages only'
         login_style:
           type: boolean
           label: 'Dark background and glass panel on the Gin Login pages'
+        media_preview:
+          type: boolean
+          label: 'Media field previews in entity forms at the image proportions'
     canvas:
       type: mapping
       label: 'Canvas'

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies: {  }
+name: tinyrex_media_preview
+label: 'Media preview (600×600, uncropped)'
+effects:
+  3c1e3f0b-6f0c-4e55-9d5f-2a1e7c9b4d01:
+    uuid: 3c1e3f0b-6f0c-4e55-9d5f-2a1e7c9b4d01
+    id: image_scale
+    weight: 1
+    data:
+      width: 600
+      height: 600
+      upscale: false
+  8a7d2b64-1f3e-4c2a-b5d9-6e0f4a3c9b12:
+    uuid: 8a7d2b64-1f3e-4c2a-b5d9-6e0f4a3c9b12
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

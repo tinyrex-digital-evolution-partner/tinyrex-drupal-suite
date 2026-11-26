@@ -8,3 +8,4 @@ services:
   logger.channel.tinyrex_ui:
     parent: logger.channel_base
     arguments: ['tinyrex_ui']
+  Drupal\tinyrex_ui\EventSubscriber\EcaInspectorSubscriber: ~

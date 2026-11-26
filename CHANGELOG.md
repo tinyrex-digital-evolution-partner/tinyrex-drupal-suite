@@ -12,6 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `tinyrex_media`: image fields that accept JPEG or PNG get `webp` among the allowed extensions (new fields, and existing ones with post update `tinyrex_media_post_update_image_fields_webp`), otherwise converted files would fail the entity validation.
 
 ### Added
+- `tinyrex_ui`: switch `media_preview` (on): media field previews in entity forms at the image proportions and at a medium size (image style `tinyrex_media_preview`, 600×600 uncropped), instead of a 220px square stretched to a blurry portrait by Gin and Claro together; label of the thumbnail hidden (post update `tinyrex_ui_post_update_media_preview`).
+- `tinyrex_ui`: switch `tools_admin_only` (on): the environment indicator and the ECA inspector are shown on administration pages only, not on the public pages (post update `tinyrex_ui_post_update_tools_admin_only`).
 - `tinyrex_media`: switch `webp_originals` and setting `webp_quality` (85): JPEG and PNG originals converted to WebP, images above `max_resolution` scaled down (post update `tinyrex_media_post_update_webp_originals`).
 
 ### Changed

@@ -9,3 +9,8 @@ login:
       css/login.css: { weight: 100 }
   dependencies:
     - gin_login/login
+
+media_preview:
+  css:
+    theme:
+      css/media-preview.css: {}
