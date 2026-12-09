@@ -61,6 +61,21 @@ Code that keeps its own copy of the path after saving the referencing entity mus
 | Document, video file, audio | yes | no | original name (link text of downloads) | original file name |
 | Remote video (oEmbed) | no file of its own; thumbnail not touched | no | — | core (video title) |
 
+## Constraint: file extensions of referenced media
+
+`TinyrexMediaFileExtension` limits a media reference field to media whose source file has one of the given extensions, e.g. a "Document" media type that accepts many formats, used on one field for PDF only. Media without a source file (remote videos) pass. Add it to a field in code:
+
+```php
+#[Hook('entity_bundle_field_info_alter')]
+public function entityBundleFieldInfoAlter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() === 'node' && $bundle === 'article' && isset($fields['field_files'])) {
+    $fields['field_files']->addConstraint('TinyrexMediaFileExtension', ['extensions' => 'pdf']);
+  }
+}
+```
+
+The check runs when the entity is saved: the media library still lets the editor upload any format of the media type.
+
 ## Updates
 
 - `tinyrex_media_post_update_webp_originals`: adds `features.webp_originals` and `webp_quality`.

@@ -6,3 +6,5 @@ core_version_requirement: ^11.3
 dependencies:
   - drupal:file
   - drupal:image
+'interface translation project': tinyrex_media
+'interface translation server pattern': modules/custom/tinyrex/modules/tinyrex_media/translations/%project.%language.po
