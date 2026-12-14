@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `tinyrex_ui`: Canvas components were synced (and saved) on menu insert/update also during a config import, while the components themselves were being imported. Menus being synced are now skipped; the cache rebuild after the import (`drush deploy`) syncs the components. Every status change is logged.
+- `tinyrex_ui`: the image style `tinyrex_media_preview` has an enforced dependency on the module, so it is removed with it.
 - `tinyrex_media`: the shared media type icon (`media-icons/generic/generic.png`) was converted when a document was saved, through the media `thumbnail` field: core finds it by path, so new documents would get a missing thumbnail. The `thumbnail` field no longer starts the normalization (also protects oEmbed thumbnails) and files in `media.settings:icon_base_uri` are never touched.
 - `tinyrex_media`: large JPEG uploads were compressed twice (core scaled them for the field maximum resolution and saved them at JPEG quality 75, then the module converted them). The module now scales images itself in the WebP write; the field maximum resolution it had set is removed (post update `tinyrex_media_post_update_scale_in_module`). GIF images are scaled by the module too.
 - `tinyrex_media`: EXIF orientation applied before converting JPEG photos (portrait photos from phones were rotated). Files created by code are also normalized in every translation of the entity; only file and image fields are read. A file referenced by a field that does not accept WebP is not converted. A partial file is removed when writing fails.

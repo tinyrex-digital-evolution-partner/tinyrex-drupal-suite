@@ -84,6 +84,10 @@ final class CanvasComponentStatus {
         }
       }
       $component->setStatus($expected)->save();
+      $this->logger->info('Canvas component %id @status.', [
+        '%id' => $id,
+        '@status' => $expected ? 'enabled' : 'disabled',
+      ]);
     }
   }
 

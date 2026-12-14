@@ -1,6 +1,9 @@
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  enforced:
+    module:
+      - tinyrex_ui
 name: tinyrex_media_preview
 label: 'Media preview (600×600, uncropped)'
 effects:

@@ -153,6 +153,12 @@ final class MenuScopeHooks {
    */
   #[Hook('menu_insert')]
   public function menuInsert(MenuInterface $menu): void {
+    // During a config import the components are imported too: syncing here
+    // would save them while the import runs. The cache rebuild that follows
+    // the import (drush deploy) syncs them (see rebuild()).
+    if ($menu->isSyncing()) {
+      return;
+    }
     $this->canvasComponentStatus->sync();
   }
 
@@ -161,6 +167,12 @@ final class MenuScopeHooks {
    */
   #[Hook('menu_update')]
   public function menuUpdate(MenuInterface $menu): void {
+    // During a config import the components are imported too: syncing here
+    // would save them while the import runs. The cache rebuild that follows
+    // the import (drush deploy) syncs them (see rebuild()).
+    if ($menu->isSyncing()) {
+      return;
+    }
     $this->canvasComponentStatus->sync();
   }
 
