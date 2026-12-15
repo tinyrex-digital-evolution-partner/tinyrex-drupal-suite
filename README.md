@@ -2,9 +2,22 @@
 
 Reusable Drupal 11 modules and recipes that adapt Drupal to public websites built by TinyREX.
 
-The suite is incubated inside a site repository and will move to its own repository at tag `1.0.0`
-or when a second site uses it, whichever comes first (`git subtree split`). After the extraction it
-is installed with Composer as `tinyrex/tinyrex` and never edited in place.
+## Installation
+
+The suite is a Composer package, `tinyrex/tinyrex` (`type: drupal-module`). It is not on Packagist:
+add the repository to the site `composer.json`, then require a tagged release.
+
+```bash
+composer config repositories.tinyrex vcs https://github.com/tinyrex-digital-evolution-partner/tinyrex-drupal-suite
+composer require tinyrex/tinyrex:^0.1
+drush pm:enable tinyrex_core tinyrex_locale tinyrex_media tinyrex_ui
+# or: drush recipe modules/contrib/tinyrex/recipes/tinyrex_base
+```
+
+It installs in `web/modules/contrib/tinyrex` and is never edited in place: change it in this
+repository, tag a release, then `composer update tinyrex/tinyrex` in the site. Italian translations
+load from the module folders (`drush locale:check && drush locale:update`); the translation path in
+`info.yml` assumes the `web/modules/contrib/tinyrex` install path.
 
 ## Modules
 
@@ -23,7 +36,7 @@ Each module documents its features, configuration and uninstall behaviour in its
 |---|---|
 | `recipes/tinyrex_base` | Installs `tinyrex_core`, `tinyrex_media`, `tinyrex_ui` and Rabbit Hole (nodes and taxonomy terms), and marks the `main` and `footer` menus as public. |
 
-Apply with `drush recipe <path-to>/recipes/tinyrex_base`. Recipes in this folder can only include
+Apply with `drush recipe modules/contrib/tinyrex/recipes/tinyrex_base` (path relative to the Drupal root). Recipes in this folder can only include
 sibling recipes or core recipes.
 
 ## Conventions

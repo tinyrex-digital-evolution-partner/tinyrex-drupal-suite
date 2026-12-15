@@ -7,4 +7,4 @@ dependencies:
   - drupal:menu_ui
   - drupal:system
 'interface translation project': tinyrex_ui
-'interface translation server pattern': modules/custom/tinyrex/modules/tinyrex_ui/translations/%project.%language.po
+'interface translation server pattern': modules/contrib/tinyrex/modules/tinyrex_ui/translations/%project.%language.po

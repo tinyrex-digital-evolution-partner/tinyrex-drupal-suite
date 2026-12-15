@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+First release from the dedicated repository (extracted with `git subtree split`, history kept). Installed with Composer as `tinyrex/tinyrex` in `web/modules/contrib/tinyrex`.
+
+### Changed
+- `tinyrex_media`, `tinyrex_ui`: the `interface translation server pattern` points to `modules/contrib/tinyrex/...`, the Composer install path.
+
 ### Fixed
 - `tinyrex_ui`: Canvas components were synced (and saved) on menu insert/update also during a config import, while the components themselves were being imported. Menus being synced are now skipped; the cache rebuild after the import (`drush deploy`) syncs the components. Every status change is logged.
 - `tinyrex_ui`: the image style `tinyrex_media_preview` has an enforced dependency on the module, so it is removed with it.
