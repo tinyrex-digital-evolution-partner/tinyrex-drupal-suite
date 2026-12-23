@@ -68,3 +68,13 @@ function tinyrex_media_post_update_scale_in_module(): void {
     }
   }
 }
+
+/**
+ * Adds the switch of the focal_position Twig filter.
+ */
+function tinyrex_media_post_update_focal_position(): void {
+  $config = \Drupal::configFactory()->getEditable('tinyrex_media.settings');
+  if ($config->get('features.focal_position') === NULL) {
+    $config->set('features.focal_position', TRUE)->save();
+  }
+}

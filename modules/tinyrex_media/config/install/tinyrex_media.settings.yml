@@ -2,6 +2,7 @@ features:
   random_filenames: true
   image_field_defaults: true
   webp_originals: true
+  focal_position: true
 max_resolution: '2400x2400'
 webp_quality: 85
 alt_required: true

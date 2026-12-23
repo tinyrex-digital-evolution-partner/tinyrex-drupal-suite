@@ -15,6 +15,9 @@ tinyrex_media.settings:
         webp_originals:
           type: boolean
           label: 'Convert uploaded JPEG and PNG images to WebP'
+        focal_position:
+          type: boolean
+          label: 'Provide the focal_position Twig filter (CSS object-position from the focal point)'
     max_resolution:
       type: string
       label: 'Maximum image resolution (WIDTHxHEIGHT)'

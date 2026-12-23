@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+- `tinyrex_media`: switch `focal_position` (on) and Twig filter `focal_position`: the focal point of an image (module `focal_point`) as a CSS `object-position`, for images cropped by CSS (`object-fit: cover`) in frames of any shape. NULL at the center, without `focal_point` or with the switch off. Post update `tinyrex_media_post_update_focal_position`.
+
+### Fixed
+- `tinyrex_media` README: the example that turns a feature off needs `--input-format=yaml`, otherwise Drush stores the string `false` and the feature stays on.
+
 ## [0.1.0] - 2026-12-15
 
 First release from the dedicated repository (extracted with `git subtree split`, history kept). Installed with Composer as `tinyrex/tinyrex` in `web/modules/contrib/tinyrex`.

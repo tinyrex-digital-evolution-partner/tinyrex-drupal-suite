@@ -7,3 +7,8 @@ services:
   Drupal\tinyrex_media\ImageFieldDefaults: ~
   Drupal\tinyrex_media\FileNormalizer: ~
   Drupal\tinyrex_media\EventSubscriber\RandomFilenameSubscriber: ~
+
+  # focal_position: CSS object-position of an image from its focal point.
+  Drupal\tinyrex_media\Twig\FocalPointExtension:
+    tags:
+      - { name: twig.extension }
